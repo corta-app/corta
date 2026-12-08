@@ -13,9 +13,10 @@
    }
   },
   "ia": {
-   "version": "0.6.3",
+   "version": "0.8.1",
    "archivos": {
-    "bin/ia.py": "36d6df8fb3097e149e15174406e7d8fd82a4a4c9cac4b2ba8b2505ecb4dcdfef"
+    "bin/ia.py": "519ff39d336e358abc696cd500435f4c00a9aac27186d362c98dcfaf597375ee",
+    "escritorio/src/pieza/ia.rs": "369ffaa6ec3df71752ce4d478224486200d181a679a8bed9e2231c7162bbcd43"
    },
    "ficha": {
     "requiere": [
@@ -23,37 +24,6 @@
     ],
     "permisos": {},
     "red": []
-   },
-   "acciones": {
-    "probarIA": {
-     "script": "ia.py",
-     "args": [
-      "probar"
-     ],
-     "entrada": "archivo",
-     "datos": {
-      "ia": {
-       "tipo": "enum",
-       "valores": [
-        "claude",
-        "codex",
-        "gemini"
-       ]
-      }
-     },
-     "responde": "iaProbada",
-     "limite": 150
-    },
-    "listaIA": {
-     "script": "ia.py",
-     "args": [
-      "lista"
-     ],
-     "entrada": null,
-     "datos": {},
-     "responde": "iaLista",
-     "limite": 30
-    }
    }
   },
   "i18n": {
@@ -140,10 +110,11 @@
    }
   },
   "catalogo": {
-   "version": "0.3.0",
+   "version": "0.3.1",
    "archivos": {
     "bin/catalogo.py": "f61a3796c483c6ed2bc4e2506cd33630e934805619658b054454f9a3d394b425",
-    "escritorio/src/pieza/catalogo.rs": "b44495a85786814e6ab8c0594b3950f78da56520386fcc4e990a8278f1fedd77"
+    "app/Sources/PiezaCatalogo/Catalogo.swift": "3131bff38076529f6f7b80268f35be7e72c5926fae96cf4c76f16aa4e8b83eaf",
+    "escritorio/src/pieza/catalogo.rs": "090316e7be653124073d4325f562583069df226706e6c0c7c68c0c1403767f23"
    },
    "ficha": {
     "requiere": [
@@ -153,64 +124,13 @@
     "red": [
      "raw.githubusercontent.com"
     ]
-   },
-   "acciones": {
-    "catalogoInstalados": {
-     "script": "catalogo.py",
-     "args": [
-      "listar"
-     ],
-     "entrada": "archivo",
-     "datos": {
-      "tipo": {
-       "tipo": "texto",
-       "max": 31
-      }
-     },
-     "responde": "catalogoInstalados",
-     "limite": 30
-    },
-    "catalogoQuitar": {
-     "script": "catalogo.py",
-     "args": [
-      "quitar"
-     ],
-     "entrada": "archivo",
-     "datos": {
-      "tipo": {
-       "tipo": "texto",
-       "max": 31
-      },
-      "id": {
-       "tipo": "texto",
-       "max": 60
-      }
-     },
-     "responde": "catalogoQuitado",
-     "cola": "escritura",
-     "limite": 30
-    },
-    "catalogoUltima": {
-     "script": "catalogo.py",
-     "args": [
-      "ultima"
-     ],
-     "entrada": "archivo",
-     "datos": {
-      "tipo": {
-       "tipo": "texto",
-       "max": 31
-      }
-     },
-     "responde": "catalogoUltima",
-     "limite": 30
-    }
    }
   },
   "actualizaciones": {
-   "version": "0.4.0",
+   "version": "0.5.2",
    "archivos": {
-    "escritorio/src/pieza/actualizaciones.rs": "f75ebd8ebdfd8fda468cf8c613ea3509784e3cb3a5fe66c8be60ab32cf5f866f"
+    "app/Sources/PiezaActualizaciones/Actualizaciones.swift": "ab8c92a4ce314a388cbc0975f7b25d4fb4a8ad6fdbca6da60e3bcb0a4426e144",
+    "escritorio/src/pieza/actualizaciones.rs": "e241b86c0f678c0f7cd1fd21dcf290a45f46506ac75c000e5f8b6c75b6d8116c"
    },
    "ficha": {
     "requiere": [],
@@ -238,10 +158,12 @@
    }
   },
   "trabajos": {
-   "version": "0.2.2",
+   "version": "0.3.0",
    "archivos": {
     "bin/trabajos.py": "fe1640aec0f3f364968501f169d4b9b58f6a746e72f81f338b027f5c392bcde3",
-    "escritorio/src/pieza/progreso.rs": "7ffc66f2f47bef96415542dc025817fc52b53c65c3228c82c10f7c260f032645"
+    "app/Sources/PiezaTrabajos/LectorProgreso.swift": "7361eb8f02ba7fe42c5526e7e44bcea24d4f1f45bedf1090d6e16dbab6890b07",
+    "escritorio/src/pieza/progreso.rs": "7ffc66f2f47bef96415542dc025817fc52b53c65c3228c82c10f7c260f032645",
+    "escritorio/src/pieza/trabajos.rs": "f3e3d617e4b3ea4b5ce4f7eee18c12a6e7861829e9cd617553607e0df57ff481"
    },
    "ficha": {
     "requiere": [
@@ -312,7 +234,7 @@
    ]
   },
   "empaquetado": {
-   "version": "0.2.0",
+   "version": "0.2.2",
    "archivos": {
     "herramientas/python.lock": "a038e911e34657048ee048b563506591fc62fdeaa08fb071926b54da57b75d42"
    },
@@ -322,13 +244,6 @@
     ],
     "permisos": {},
     "red": []
-   },
-   "generados": {
-    ".github/workflows/publicar.yml": "c954a6750172152c452d8cf991631806b03bcdc00529213881576972d655819d",
-    "build.sh": "17be3623e65f1de4f4c50f7194c452c2560095f58a7ac44cbf2d49b015360594",
-    "escritorio/herramientas/preparar.sh": "e6ca3362877f92db805c31586a4af051ba6ce3f4b6c276f9629dacc97932e112",
-    "herramientas/empaquetar.sh": "148d24a9de43c250391070c0687ede8ef842b1a791c72ece4f6104d9784df029",
-    "instalar.sh": "7b77df72b2d2b62058e54aeff70da33bb513dd7371d83ab700c8380b39f663bc"
    }
   }
  }
